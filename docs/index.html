@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CursorStack — Tabs for your Cursor windows on macOS</title>
-<meta name="description" content="Free, open-source Mac app that groups your Cursor windows under one tab strip. It shows when Cursor’s agent or Claude Code is running, and when a chat is waiting on you.">
+<title>CursorStack — Tabs for Cursor and Grok Bot on macOS</title>
+<meta name="description" content="Free, open-source Mac app that groups your Cursor and Grok Bot windows under one tab strip. It shows when Cursor’s agent or Claude Code is running, and when a Cursor chat is waiting on you.">
 <link rel="canonical" href="https://cursorstack.app/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#e9eef6">
@@ -14,16 +14,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CursorStack">
 <meta property="og:url" content="https://cursorstack.app/">
-<meta property="og:title" content="CursorStack — Tabs for your Cursor windows on macOS">
-<meta property="og:description" content="One tab strip on your Cursor windows. An amber mark for Cursor’s agent, a spark for Claude Code, and a dot when a chat is waiting on you.">
+<meta property="og:title" content="CursorStack — Tabs for Cursor and Grok Bot on macOS">
+<meta property="og:description" content="One tab strip for Cursor and Grok Bot. An amber mark for Cursor’s agent, a spark for Claude Code, and a dot when a Cursor chat is waiting on you.">
 <meta property="og:image" content="https://cursorstack.app/images/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="CursorStack: one strip, every project. A tab strip with web, billing-api, ios-app, infra, and docs-site tabs.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CursorStack — Tabs for your Cursor windows on macOS">
-<meta name="twitter:description" content="One tab strip on your Cursor windows. An amber mark for Cursor’s agent, a spark for Claude Code, and a dot when a chat is waiting on you.">
+<meta name="twitter:title" content="CursorStack — Tabs for Cursor and Grok Bot on macOS">
+<meta name="twitter:description" content="One tab strip for Cursor and Grok Bot. An amber mark for Cursor’s agent, a spark for Claude Code, and a dot when a Cursor chat is waiting on you.">
 <meta name="twitter:image" content="https://cursorstack.app/images/og.png">
 <meta name="twitter:image:alt" content="CursorStack: one strip, every project.">
 
@@ -33,7 +33,7 @@
   "@type": "SoftwareApplication",
   "name": "CursorStack",
   "url": "https://cursorstack.app/",
-  "description": "A macOS app that groups Cursor windows under one tab strip and shows when Cursor’s agent or Claude Code is running, finished, or waiting on you.",
+  "description": "A macOS app that groups Cursor and Grok Bot windows under one tab strip and shows when Cursor’s agent or Claude Code is running, finished, or waiting on you.",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "macOS 14 or later",
   "processorRequirements": "Apple silicon",
@@ -206,13 +206,13 @@
   <div class="stage" id="stage">
     <div class="copy wrap" id="copy"><div class="grid">
       <div class="state before" id="before">
-        <h1>Multiple Cursor windows. Which one is waiting?</h1>
-        <p>Every project gets its own window, and macOS treats each one as a stranger.</p>
+        <h1>Cursor and Grok Bot. Too many windows.</h1>
+        <p>Every window is its own stranger. macOS will not line them up for you.</p>
       </div>
       <div class="state after" id="after">
         <h2>One strip. Every project.</h2>
         <div>
-          <p>CursorStack lines up your Cursor windows and puts a tab strip on top. Cursor’s agent turns the tab amber. Claude Code adds a spark, and both can show at once.</p>
+          <p>CursorStack lines up your Cursor and Grok Bot windows under one tab strip. Cursor’s agent turns a tab amber. Claude Code adds a spark. Grok Bot tabs stay plain.</p>
           <div class="cta">
             <a class="btn btn-ink" data-latest-download href="https://github.com/JewhurstEngineering/cursor-stack/releases/latest">Download for Mac</a>
             <a class="btn btn-quiet" href="https://github.com/JewhurstEngineering/cursor-stack">View source</a>
@@ -230,7 +230,7 @@
 
 <section class="band alt" id="signals"><div class="wrap">
   <h2 class="big">Know which chat needs you.</h2>
-  <p class="sub">Cursor’s agent and Claude Code can both be running in the same window. The tab shows each one, and tells you when to come back.</p>
+  <p class="sub">Cursor’s agent and Claude Code can both be running in the same Cursor window. The tab shows each one. Grok Bot windows share the strip, without those marks.</p>
   <div class="signals">
     <div><span class="chip">billing-api <i style="border:2.5px solid var(--amber)"></i></span><h3>Cursor running</h3><p>Cursor’s agent is working in that window. Leave it alone.</p></div>
     <div><span class="chip">docs-site <span class="spark" aria-hidden="true"><b></b></span></span><h3>Claude Code</h3><p>Claude Code is working there. The spark can sit next to Cursor’s ring.</p></div>
@@ -267,7 +267,7 @@
   </div>
   <div id="privacy">
     <h2 class="big">It moves windows. That’s all.</h2>
-    <ul class="nevers"><li>Reads your code</li><li>Changes Cursor</li><li>Uploads your screen</li><li>Wants an account</li></ul>
+    <ul class="nevers"><li>Reads your code</li><li>Changes either app</li><li>Uploads your screen</li><li>Wants an account</li></ul>
     <p class="note">The one network request is Sparkle checking GitHub for a signed update, which is verified before it installs.</p>
   </div>
 </div></section>
@@ -298,7 +298,7 @@
 </main>
 
 <footer class="wrap legal">
-  <small>Built by <a href="https://github.com/JewhurstEngineering">Jewhurst Engineering</a>. Free and open source. CursorStack is an independent project, not affiliated with, endorsed by, or sponsored by Anysphere, Cursor, or Anthropic. Cursor and Claude are trademarks of their respective owners.</small>
+  <small>Built by <a href="https://github.com/JewhurstEngineering">Jewhurst Engineering</a>. Free and open source. CursorStack is an independent project, not affiliated with, endorsed by, or sponsored by Anysphere, Cursor, Anthropic, or the makers of Grok Bot. Cursor, Claude, and Grok Bot are trademarks of their respective owners.</small>
 </footer>
 
 <script src="assets/demo.js"></script>
