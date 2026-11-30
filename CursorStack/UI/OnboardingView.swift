@@ -15,7 +15,7 @@ struct OnboardingView: View {
             VStack(alignment: .leading, spacing: 7) {
                 Text("Connect Accessibility")
                     .font(.system(size: 24, weight: .bold))
-                Text("CursorStack uses macOS Accessibility to line up real Cursor windows and switch between them.")
+                Text("CursorStack uses macOS Accessibility to line up real Cursor and Grok Bot windows and switch between them.")
                     .font(.system(size: 14))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

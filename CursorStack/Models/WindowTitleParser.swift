@@ -16,7 +16,11 @@ enum WindowTitleParser {
 
     private static func meaningfulComponents(from title: String) -> [String] {
         var trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
-        let suffixes = [" — Cursor", " – Cursor", " - Cursor", " — Visual Studio Code", " - Visual Studio Code"]
+        let suffixes = [
+            " — Cursor", " – Cursor", " - Cursor",
+            " — Visual Studio Code", " - Visual Studio Code",
+            " — Grok Bot", " – Grok Bot", " - Grok Bot"
+        ]
         for suffix in suffixes where trimmed.hasSuffix(suffix) {
             trimmed = String(trimmed.dropLast(suffix.count)).trimmingCharacters(in: .whitespaces)
         }

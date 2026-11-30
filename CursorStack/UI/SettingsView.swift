@@ -271,10 +271,10 @@ struct SettingsView: View {
                 )
             }
 
-            SettingsCard(title: "New Cursor windows", symbol: "plus.rectangle.on.rectangle") {
+            SettingsCard(title: "New windows", symbol: "plus.rectangle.on.rectangle") {
                 SettingsToggleRow(
                     title: "Add to the current stack automatically",
-                    detail: "New Cursor windows join the stack you are currently using.",
+                    detail: "New Cursor and Grok Bot windows join the stack you are currently using.",
                     isOn: settings.autoAddNewWindows
                 )
             }
@@ -607,8 +607,8 @@ struct SettingsView: View {
 
             SettingsCard(title: "Diagnostics", symbol: "stethoscope") {
                 SettingsActionRow(
-                    title: "Re-scan Cursor windows",
-                    detail: "Refreshes the list when an open project is missing.",
+                    title: "Re-scan windows",
+                    detail: "Refreshes the list when an open Cursor or Grok Bot window is missing.",
                     buttonTitle: "Re-scan"
                 ) {
                     _ = app.rescanCursorWindows()
@@ -616,7 +616,7 @@ struct SettingsView: View {
                 Divider()
                 SettingsActionRow(
                     title: "Window Lab",
-                    detail: "Tests focus, movement, and sizing against live Cursor windows.",
+                    detail: "Tests focus, movement, and sizing against live windows.",
                     buttonTitle: "Open"
                 ) {
                     app.showWindowLab()
@@ -642,7 +642,7 @@ struct SettingsView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text("Reset saved groups")
                             .font(.system(size: 13, weight: .semibold))
-                        Text("Forgets every stack. Your Cursor windows and projects stay open.")
+                        Text("Forgets every stack. Your Cursor and Grok Bot windows stay open.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -679,7 +679,7 @@ private enum SettingsSection: String, CaseIterable, Identifiable {
     var detail: String {
         switch self {
         case .general: "Choose when CursorStack runs and where it appears."
-        case .tabs: "Control how your Cursor projects look in the stack bar."
+        case .tabs: "Control how windows look in the stack bar."
         case .shortcuts: "Move between projects without reaching for the mouse."
         case .attention: "Decide how CursorStack tells you a chat is running or waiting."
         case .advanced: "Troubleshoot window detection and manage saved data."

@@ -18,6 +18,8 @@ final class ManagedCursorWindow: ObservableObject, Identifiable {
     @Published var claudeBusy: Bool
     @Published var isMain: Bool
     @Published var isFocused: Bool
+    /// False for Grok Bot. Those windows are stacked, and Cursor's chat marks stay off them.
+    var tracksCursorChat: Bool
 
     var displayName: String {
         if let alias, !alias.isEmpty { return alias }
@@ -39,6 +41,7 @@ final class ManagedCursorWindow: ObservableObject, Identifiable {
         self.claudeBusy = false
         self.isMain = snapshot.isMain
         self.isFocused = snapshot.isFocused
+        self.tracksCursorChat = CursorAppIdentity.tracksCursorChat(pid: snapshot.pid)
     }
 
     var snapshot: AXWindowSnapshot {
@@ -66,6 +69,7 @@ final class ManagedCursorWindow: ObservableObject, Identifiable {
         isFocused = snapshot.isFocused
         isClosed = false
         isUnavailable = false
+        tracksCursorChat = CursorAppIdentity.tracksCursorChat(pid: snapshot.pid)
     }
 
     func persistedReference() -> PersistedWindowReference {

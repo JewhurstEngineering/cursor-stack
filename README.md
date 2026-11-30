@@ -6,7 +6,7 @@ Built by [Jewhurst Engineering](https://github.com/JewhurstEngineering).
   <img src="images/cursorstack-logo-full-color.png" alt="CursorStack" width="520">
 </p>
 
-Native macOS utility that groups Cursor windows into a logical tabbed stack. CursorStack does not embed or modify Cursor; it aligns real Cursor windows with a dedicated tab strip.
+Native macOS utility that groups Cursor and Grok Bot windows into a logical tabbed stack. CursorStack does not embed or modify either app; it aligns their real windows with a dedicated tab strip.
 
 ## Download
 
@@ -39,7 +39,7 @@ CursorStack checks GitHub Releases for signed updates using [Sparkle](https://sp
 
 ## How it works
 
-CursorStack uses macOS Accessibility APIs to discover, move, resize, and focus Cursor windows. It is intentionally **not App Sandboxed** because sandboxed apps cannot control windows owned by another process. Releases use Hardened Runtime, Developer ID signing, and Apple notarization.
+CursorStack uses macOS Accessibility APIs to discover, move, resize, and focus Cursor and Grok Bot windows. It is intentionally **not App Sandboxed** because sandboxed apps cannot control windows owned by another process. Releases use Hardened Runtime, Developer ID signing, and Apple notarization.
 
 Nothing is uploaded. CursorStack has no account or backend and does not read your source code. Tab marks read whether a chat is running, finished, or waiting from Cursor's local status, not the message text. The only network request is Sparkle checking the public GitHub release feed for updates.
 
@@ -78,11 +78,11 @@ The script signs, notarizes, staples, verifies, and writes the update ZIP and `a
 
 ## Usage
 
-1. Open several Cursor project windows.
+1. Open several Cursor or Grok Bot windows.
 2. Create a stack from the menu bar icon or window picker.
 3. Click tabs or use global shortcuts to switch projects.
 
-The tab strip sits above Cursor’s native title bar by default, so Cursor’s search field remains usable. Settings can move it to the bottom, left, or right. Clicking another app hides it like a normal window. Closing CursorStack leaves Cursor windows open.
+The tab strip sits above the window’s title bar by default, so Cursor’s search field remains usable. Settings can move it to the bottom, left, or right. Clicking another app hides it like a normal window. Closing CursorStack leaves the stacked windows open.
 
 **Settings** is under CursorStack → Settings… (`⌘,`) or the menu bar icon → Settings…. It includes installation, launch at login, appearance, tab ordering, shortcuts, attention, and diagnostics.
 
@@ -101,8 +101,8 @@ These global shortcuts can be changed under **Settings → Shortcuts**. CursorSt
 - Groups persist in `~/Library/Application Support/CursorStack/`
 - Green traffic light fills the current display work area (not a macOS Space)
 - Drag a tab onto another group’s tab strip to move it
-- Dashed tabs are saved windows that need **Reconnect** after Cursor restarts. Hover the ×, right-click, or use **Remove Closed Tabs** to dismiss them.
-- A tab mark shows while a chat in that window is running, and a stronger one when that chat is waiting on you. Notifications are optional.
+- Dashed tabs are saved windows that need **Reconnect** after Cursor or Grok Bot restarts. Hover the ×, right-click, or use **Remove Closed Tabs** to dismiss them.
+- A tab mark shows while a Cursor chat in that window is running, and a stronger one when that chat is waiting on you. Grok Bot tabs stay unmarked. Notifications are optional.
 - Nothing is uploaded. No account.
 
 ## Project status

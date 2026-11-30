@@ -8,10 +8,55 @@ struct DiscoveredCursorApp {
     var bundleIdentifier: String { runningApplication.bundleIdentifier ?? "" }
 }
 
+enum ManagedEditorKind: Equatable {
+    case cursor
+    case grokBot
+}
+
 enum CursorAppIdentity {
     static let editorBundleIDs: Set<String> = [
         "com.todesktop.230313mzl4w4u92"
     ]
+
+    static let grokBotBundleIDs: Set<String> = [
+        "com.anysphere.sand"
+    ]
+
+    static func identify(
+        bundleID: String?,
+        localizedName: String?,
+        bundleFileName: String?,
+        activationPolicy: NSApplication.ActivationPolicy,
+        excludingBundleID: String?
+    ) -> ManagedEditorKind? {
+        if let excludingBundleID, bundleID == excludingBundleID {
+            return nil
+        }
+        guard activationPolicy == .regular else {
+            return nil
+        }
+
+        let bundle = (bundleID ?? "").lowercased()
+        let name = (localizedName ?? "").lowercased()
+        let file = (bundleFileName ?? "").lowercased()
+
+        if name.contains("cursorstack") || bundle.contains("cursorstack") {
+            return nil
+        }
+        if bundle.hasPrefix("com.apple.") || bundle.hasSuffix(".xpc") {
+            return nil
+        }
+        if bundle.contains(".helper") || bundle.contains("electron-helper") || name.contains("helper") || file.contains("helper") {
+            return nil
+        }
+        if editorBundleIDs.contains(bundle) || file == "cursor.app" || name == "cursor" || name.hasPrefix("cursor ") {
+            return .cursor
+        }
+        if grokBotBundleIDs.contains(bundle) || file == "grok bot.app" || name == "grok bot" || name.hasPrefix("grok bot ") {
+            return .grokBot
+        }
+        return nil
+    }
 
     static func matches(
         bundleID: String?,
@@ -20,39 +65,25 @@ enum CursorAppIdentity {
         activationPolicy: NSApplication.ActivationPolicy,
         excludingBundleID: String?
     ) -> Bool {
-        if let excludingBundleID, bundleID == excludingBundleID {
-            return false
-        }
-        guard activationPolicy == .regular else {
-            return false
-        }
+        identify(
+            bundleID: bundleID,
+            localizedName: localizedName,
+            bundleFileName: bundleFileName,
+            activationPolicy: activationPolicy,
+            excludingBundleID: excludingBundleID
+        ) != nil
+    }
 
-        let bundle = (bundleID ?? "").lowercased()
-        let name = (localizedName ?? "").lowercased()
-        let file = (bundleFileName ?? "").lowercased()
-
-        if name.contains("cursorstack") || bundle.contains("cursorstack") {
-            return false
-        }
-        if bundle.hasPrefix("com.apple.") || bundle.hasSuffix(".xpc") {
-            return false
-        }
-        if bundle.contains(".helper") || name.contains("helper") || file.contains("helper") {
-            return false
-        }
-        if editorBundleIDs.contains(bundle) {
-            return true
-        }
-        if file == "cursor.app" {
-            return true
-        }
-        if name == "cursor" {
-            return true
-        }
-        if name.hasPrefix("cursor ") {
-            return true
-        }
-        return false
+    /// Cursor chat marks read Cursor's local status. Grok Bot windows stay unmarked.
+    static func tracksCursorChat(pid: pid_t) -> Bool {
+        guard let app = NSRunningApplication(processIdentifier: pid) else { return true }
+        return identify(
+            bundleID: app.bundleIdentifier,
+            localizedName: app.localizedName,
+            bundleFileName: app.bundleURL?.lastPathComponent,
+            activationPolicy: app.activationPolicy,
+            excludingBundleID: Bundle.main.bundleIdentifier
+        ) != .grokBot
     }
 }
 
@@ -65,13 +96,15 @@ final class CursorDiscoveryService {
     }
 
     func isCursor(_ app: NSRunningApplication) -> Bool {
-        CursorAppIdentity.matches(
-            bundleID: app.bundleIdentifier,
-            localizedName: app.localizedName,
-            bundleFileName: app.bundleURL?.lastPathComponent,
-            activationPolicy: app.activationPolicy,
-            excludingBundleID: Bundle.main.bundleIdentifier
-        )
+        kind(of: app) != nil
+    }
+
+    func isCursorEditor(_ app: NSRunningApplication) -> Bool {
+        kind(of: app) == .cursor
+    }
+
+    func cursorEditorApplications() -> [DiscoveredCursorApp] {
+        cursorApplications().filter { isCursorEditor($0.runningApplication) }
     }
 
     func activateCursor(pid: pid_t) {
@@ -80,7 +113,7 @@ final class CursorDiscoveryService {
     }
 
     func openCursor() {
-        if let existing = cursorApplications().first, let url = existing.runningApplication.bundleURL {
+        if let existing = cursorEditorApplications().first, let url = existing.runningApplication.bundleURL {
             NSWorkspace.shared.open(url)
             return
         }
@@ -89,5 +122,15 @@ final class CursorDiscoveryService {
             return
         }
         NSWorkspace.shared.launchApplication("Cursor")
+    }
+
+    private func kind(of app: NSRunningApplication) -> ManagedEditorKind? {
+        CursorAppIdentity.identify(
+            bundleID: app.bundleIdentifier,
+            localizedName: app.localizedName,
+            bundleFileName: app.bundleURL?.lastPathComponent,
+            activationPolicy: app.activationPolicy,
+            excludingBundleID: Bundle.main.bundleIdentifier
+        )
     }
 }

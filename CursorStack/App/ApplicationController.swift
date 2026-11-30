@@ -326,7 +326,11 @@ final class ApplicationController: NSObject, ObservableObject {
     }
 
     func openNewCursorWindow() {
-        discovery.activateCursor(pid: discovery.cursorApplications().first?.pid ?? 0)
+        guard let pid = discovery.cursorEditorApplications().first?.pid else {
+            discovery.openCursor()
+            return
+        }
+        discovery.activateCursor(pid: pid)
         let source = CGEventSource(stateID: .hidSystemState)
         func post(key: CGKeyCode, down: Bool) {
             let event = CGEvent(keyboardEventSource: source, virtualKey: key, keyDown: down)
@@ -533,7 +537,7 @@ final class ApplicationController: NSObject, ObservableObject {
         }
 
         let alert = NSAlert()
-        alert.messageText = "New Cursor window detected"
+        alert.messageText = "New window detected"
         alert.informativeText = window.displayName
         if let group = groupManager.preferredGroup() {
             alert.addButton(withTitle: "Add to \(group.name)")

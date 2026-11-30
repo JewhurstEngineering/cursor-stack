@@ -20,7 +20,7 @@ struct WindowPickerView: View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 5) {
                 BrandNameLogo(width: 210, style: .adaptive)
-                Text("Turn Cursor windows into one tabbed stack")
+                Text("Turn Cursor and Grok Bot windows into one tabbed stack")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.secondary)
             }
@@ -30,8 +30,8 @@ struct WindowPickerView: View {
                     .font(.system(size: 20, weight: .bold))
                 Text(
                     app.pickerTargetGroupID == nil
-                        ? "Choose the Cursor projects you want to switch between as tabs."
-                        : "Choose more Cursor projects for this stack."
+                        ? "Choose the Cursor and Grok Bot windows you want to switch between as tabs."
+                        : "Choose more Cursor or Grok Bot windows for this stack."
                 )
                 .font(.system(size: 13))
                 .foregroundStyle(.secondary)
@@ -42,7 +42,7 @@ struct WindowPickerView: View {
                     Image(systemName: "macwindow.badge.plus")
                         .font(.system(size: 28, weight: .medium))
                         .foregroundStyle(Color.accentColor)
-                    Text("No available Cursor windows")
+                    Text("No available windows")
                         .font(.system(size: 14, weight: .semibold))
                     Text(emptyWindowsExplanation)
                         .font(.caption)
@@ -116,25 +116,25 @@ struct WindowPickerView: View {
 
     private var emptyWindowsExplanation: String {
         if groupManager.groups.contains(where: { !$0.windows.isEmpty }) {
-            return "Every open Cursor window is already in a stack."
+            return "Every open Cursor and Grok Bot window is already in a stack."
         }
         if groupManager.groups.contains(where: { !$0.unresolved.isEmpty }) {
-            return "Your saved stack is waiting to reconnect. Bring a Cursor window forward, then re-scan."
+            return "Your saved stack is waiting to reconnect. Bring a window forward, then re-scan."
         }
-        return "Open another project in a new Cursor window, then come back and re-scan."
+        return "Open a Cursor or Grok Bot window, then come back and re-scan."
     }
 
     private func applyScanOutcome(_ outcome: WindowRefreshOutcome) {
         selected = Set(windows.map(\.id))
         switch outcome {
         case .cursorMissing:
-            scanNote = "Cursor does not appear to be running."
+            scanNote = "Cursor and Grok Bot do not appear to be running."
         case .unavailable:
-            scanNote = "macOS did not return Cursor’s window list. Quit CursorStack and open it again."
+            scanNote = "macOS did not return the window list. Quit CursorStack and open it again."
         case .enumerated(0):
-            scanNote = "Cursor is running, but no editor windows were visible to Accessibility."
+            scanNote = "The apps are running, but no windows were visible to Accessibility."
         case .enumerated(let count):
-            scanNote = "Found \(count) Cursor window\(count == 1 ? "" : "s")."
+            scanNote = "Found \(count) window\(count == 1 ? "" : "s")."
         }
     }
 

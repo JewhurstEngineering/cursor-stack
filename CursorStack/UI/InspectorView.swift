@@ -4,7 +4,7 @@ import SwiftUI
 struct InspectorView: View {
     @ObservedObject var app: ApplicationController
     @State private var selectedID: UUID?
-    @State private var dump = "Select a Cursor window."
+    @State private var dump = "Select a window."
 
     var windows: [ManagedCursorWindow] {
         app.groupManager.allManagedWindows

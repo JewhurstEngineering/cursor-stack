@@ -258,7 +258,11 @@ final class AttentionCoordinator: ObservableObject {
 
     private func applyClaude(_ snapshot: ClaudeCodeSnapshot) {
         guard snapshot.readable else { return }
-        for window in monitoredWindows.values {
+        for window in monitoredWindows.values where !window.tracksCursorChat && window.claudeBusy {
+            window.claudeBusy = false
+            window.objectWillChange.send()
+        }
+        for window in monitoredWindows.values where window.tracksCursorChat {
             let busy = ClaudeCodeActivity.matches(title: window.title, sessions: snapshot.sessions)
             guard window.claudeBusy != busy else { continue }
             window.claudeBusy = busy
@@ -280,7 +284,7 @@ final class AttentionCoordinator: ObservableObject {
         let forced = forcedWindowID
         forcedWindowID = nil
         accessibilityProvider.beginCycle()
-        for window in windowsOrderedForScan(selectedFirst: selectedWindowID, forced: forced) {
+        for window in windowsOrderedForScan(selectedFirst: selectedWindowID, forced: forced) where window.tracksCursorChat {
             let composer = snapshot.readable ? ComposerActivity.state(
                 matching: window.title,
                 workspaces: snapshot.workspaces,

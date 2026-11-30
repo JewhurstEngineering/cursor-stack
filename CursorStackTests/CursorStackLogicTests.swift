@@ -38,6 +38,14 @@ final class WindowTitleParserTests: XCTestCase {
             "shift-sms-ts"
         )
     }
+
+    func testStripsGrokBotSuffix() {
+        XCTAssertEqual(
+            WindowTitleParser.projectDisplayName(from: "Release notes — Grok Bot"),
+            "Release notes"
+        )
+        XCTAssertEqual(WindowTitleParser.projectDisplayName(from: "Grok Bot"), "Grok Bot")
+    }
 }
 
 final class WindowMatcherTests: XCTestCase {
@@ -1227,6 +1235,43 @@ final class CursorAppIdentityTests: XCTestCase {
                 bundleID: "dev.jewhurst.CursorStack",
                 localizedName: "CursorStack",
                 bundleFileName: "CursorStack.app",
+                activationPolicy: .regular,
+                excludingBundleID: "dev.jewhurst.CursorStack"
+            )
+        )
+    }
+
+    func testMatchesGrokBot() {
+        XCTAssertEqual(
+            CursorAppIdentity.identify(
+                bundleID: "com.anysphere.sand",
+                localizedName: "Grok Bot",
+                bundleFileName: "Grok Bot.app",
+                activationPolicy: .regular,
+                excludingBundleID: "dev.jewhurst.CursorStack"
+            ),
+            .grokBot
+        )
+    }
+
+    func testIgnoresGrokBotHelpers() {
+        XCTAssertFalse(
+            CursorAppIdentity.matches(
+                bundleID: "com.anysphere.sand.electron-helper",
+                localizedName: "Electron Helper",
+                bundleFileName: "Grok Bot Helper.app",
+                activationPolicy: .accessory,
+                excludingBundleID: "dev.jewhurst.CursorStack"
+            )
+        )
+    }
+
+    func testDoesNotTreatPlainGrokAsGrokBot() {
+        XCTAssertFalse(
+            CursorAppIdentity.matches(
+                bundleID: "com.example.grok",
+                localizedName: "Grok",
+                bundleFileName: "Grok.app",
                 activationPolicy: .regular,
                 excludingBundleID: "dev.jewhurst.CursorStack"
             )

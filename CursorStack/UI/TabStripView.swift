@@ -179,7 +179,7 @@ struct TabStripView: View {
 
     private var addMenu: some View {
         Menu {
-            Button("Add Existing Cursor Window…") {
+            Button("Add Existing Window…") {
                 app.showWindowPicker(addingTo: group.id)
             }
             Button("Open New Cursor Window…") {
@@ -223,7 +223,7 @@ struct TabStripView: View {
         }
         .menuStyle(.borderlessButton)
         .fixedSize(horizontal: !position.isVertical, vertical: true)
-        .help("Add Cursor windows or manage this stack")
+        .help("Add a Cursor or Grok Bot window, or manage this stack")
     }
 
     private var settingsButton: some View {
